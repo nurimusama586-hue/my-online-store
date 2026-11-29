@@ -1,1 +1,104 @@
-index.html 
+<!doctype html>
+<html lang="am">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#111111">
+<title>Nuri Online Market</title>
+<style>
+:root{--gold:#f5b900;--black:#111;--muted:#666;--line:#e8e8e8}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,"Noto Sans Ethiopic",Arial,sans-serif;background:#f7f7f7;color:#171717}
+header{background:#101010;color:#fff;padding:16px max(16px,calc((100% - 1120px)/2));display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.brand{font-size:25px;font-weight:900;color:var(--gold);line-height:1.05}.brand small{display:block;color:white;font-size:12px;font-weight:500;margin-top:5px}
+nav{background:var(--gold);padding:12px 16px;display:flex;justify-content:center;gap:20px;flex-wrap:wrap;font-weight:800}
+nav a{color:#171717;text-decoration:none}
+main{max-width:1120px;margin:20px auto;padding:0 14px}
+.hero{background:linear-gradient(115deg,#111,#38301a);color:white;border:2px solid var(--gold);border-radius:18px;padding:28px;display:grid;grid-template-columns:1.5fr 1fr;gap:20px;align-items:center}
+.hero h1{font-size:clamp(27px,5vw,48px);color:var(--gold);margin:0 0 10px}.hero p{font-size:18px;line-height:1.7}
+.pill{display:inline-block;background:var(--gold);color:#111;padding:9px 14px;border-radius:20px;font-weight:900;margin:4px}
+.btn{border:0;background:var(--gold);color:#111;padding:11px 16px;border-radius:10px;font-weight:900;cursor:pointer}
+.btn.dark{background:#171717;color:#fff}.btn.outline{background:white;border:1px solid #ccc}
+h2{font-size:22px;margin:28px 0 14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px}
+.card{background:white;border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 2px 8px #0000000a}
+.photo{height:145px;background:#eee;display:flex;align-items:center;justify-content:center;font-size:58px}
+.cardbody{padding:12px}.price{font-size:18px;font-weight:900;margin:8px 0}
+.panel{background:white;border:1px solid var(--line);border-radius:14px;padding:16px;margin-top:18px}
+form{display:grid;gap:10px}label{font-weight:750}input,textarea,select{width:100%;padding:12px;border:1px solid #ccc;border-radius:9px;font:inherit;background:white}
+textarea{min-height:75px}.muted{color:var(--muted);font-size:13px;line-height:1.6}
+.row{display:flex;gap:10px;flex-wrap:wrap}.row>*{flex:1}
+footer{margin-top:35px;background:#111;color:white;padding:22px;text-align:center;line-height:1.8}
+.hidden{display:none!important}.notice{background:#fff6d7;border:1px solid #f0d57a;border-radius:10px;padding:12px;line-height:1.7}
+.tag{font-size:12px;background:#eee;border-radius:20px;padding:4px 9px;display:inline-block}
+@media(max-width:650px){.hero{grid-template-columns:1fr}.hero p{font-size:16px}header{justify-content:center;text-align:center}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">🛒 Nuri Online Market<small>ሁሉም ነገር በአንድ ቦታ!</small></div>
+  <div>📞 0919445157</div>
+</header>
+<nav><a href="#home">መነሻ</a><a href="#products">ምርቶች</a><a href="#sell">ምርት ለመለጠፍ</a><a href="#contact">አግኙን</a></nav>
+<main id="home">
+<section class="hero">
+ <div><h1>Nuri Online Market</h1><p>ምርትዎን ይለጥፉ፣ ደንበኛ ያግኙ፣ በቀላሉ ይሽጡ!</p>
+ <span class="pill">የመለጠፊያ ክፍያ 50 ብር</span><span class="pill">የሽያጭ ኮሚሽን 10%</span><br><br>
+ <a href="#sell"><button class="btn">ምርት ለመለጠፍ</button></a></div>
+ <div style="font-size:90px;text-align:center">🛍️📦📱</div>
+</section>
+
+<h2 id="products">🛍️ የተፈቀዱ ምርቶች</h2>
+<div class="muted">ምርቶች ከአስተዳዳሪው ፈቃድ በኋላ ብቻ ይታያሉ።</div>
+<div class="grid" id="productGrid"></div>
+
+<section class="panel" id="sell">
+<h2>➕ ምርትዎን ይለጥፉ</h2>
+<div class="notice"><b>የመለጠፊያ ክፍያ፦ 50 ብር</b><br>ወደ Telebirr ቁጥር <b>0919445157</b> 50 ብር ይላኩ። ከዚያ የክፍያ ማረጋገጫውን በቴሌግራም ይላኩ። ክፍያው እስኪረጋገጥ ድረስ ምርቱ አይታይም።</div>
+<form id="sellerForm">
+ <label>የሻጭ ስም<input name="seller" required placeholder="ሙሉ ስም"></label>
+ <div class="row"><label>ስልክ ቁጥር<input name="phone" required inputmode="tel" placeholder="09..."></label>
+ <label>የምርት ምድብ<select name="category"><option>ልብስና ጫማ</option><option>ስልክና ኤሌክትሮኒክስ</option><option>የቤት እቃዎች</option><option>ውበት</option><option>ሌሎች</option></select></label></div>
+ <label>የምርት ስም<input name="name" required placeholder="የምርቱ ስም"></label>
+ <div class="row"><label>ዋጋ (ብር)<input name="price" required type="number" min="1" placeholder="ለምሳሌ 1000"></label>
+ <label>የምርት ፎቶ<input name="photo" type="file" accept="image/*"></label></div>
+ <label>መግለጫ<textarea name="description" placeholder="ስለ ምርቱ አጭር መረጃ"></textarea></label>
+ <button class="btn" type="submit">ለማጽደቅ ላክ</button>
+ <p class="muted">ማስታወሻ፦ ይህ የመጀመሪያ ሙከራ ነው። የተላከ ምርት በዚህ ስልክ/ብራውዘር ላይ ብቻ ይቀመጣል፤ ሁሉም ሻጮች ከተለያዩ ስልኮች እንዲጠቀሙበት የመረጃ ቋትና የአስተዳዳሪ ጀርባ ስርዓት ያስፈልጋል።</p>
+</form>
+</section>
+
+<section class="panel">
+<h2>🔐 የአስተዳዳሪ ማጽደቂያ</h2>
+<p class="muted">የሙከራ አስተዳዳሪ ክፍል። በዚህ ስልክ ላይ የተላኩ ምርቶችን ለማየት ይክፈቱ። ይህ ክፍል እስካሁን በይለፍ ቃል አልተጠበቀም፤ በቀጥታ ድረገጽ ላይ ከመጠቀም በፊት መጠበቅ ያስፈልጋል።</p>
+<button class="btn dark" id="adminToggle">የተላኩ ምርቶችን አሳይ</button>
+<div id="pending" class="hidden"></div>
+</section>
+<section class="panel" id="contact"><h2>📩 አግኙን</h2><p>የትዕዛዝና የክፍያ ጥያቄዎች በቴሌግራም ይላኩ።</p><a href="https://t.me/nurimusama586" target="_blank" rel="noopener"><button class="btn">Telegram: @nurimusama586</button></a></section>
+</main>
+<footer>🛡️ የሻጭ ምርቶች በፈቃድ ብቻ ይታያሉ<br>💳 Telebirr: 0919445157 · የሽያጭ ኮሚሽን 10%<br>© Nuri Online Market</footer>
+<script>
+const KEY='nuri_market_pending_v1', APPROVED='nuri_market_approved_v1';
+const starter=[
+{name:'ልብስና ጫማ',price:'1,250',category:'ፋሽን',emoji:'👟'},
+{name:'ስልክ',price:'14,500',category:'ኤሌክትሮኒክስ',emoji:'📱'},
+{name:'የቤት እቃ',price:'2,800',category:'ቤት',emoji:'🍳'},
+{name:'የውበት ዕቃ',price:'950',category:'ውበት',emoji:'💄'},
+{name:'የምግብ እቃ',price:'650',category:'ምግብ',emoji:'🥬'}
+];
+const read=k=>{try{return JSON.parse(localStorage.getItem(k)||'[]')}catch(e){return[]}};
+function render(){let items=[...starter,...read(APPROVED)];document.getElementById('productGrid').innerHTML=items.map(p=>`<article class="card"><div class="photo">${p.image?`<img src="${p.image}" style="width:100%;height:100%;object-fit:cover">`:p.emoji||'📦'}</div><div class="cardbody"><b>${esc(p.name)}</b><div class="muted">${esc(p.category||'')}</div><div class="price">${esc(p.price)} ብር</div><button class="btn" onclick="order('${encodeURIComponent(p.name)}','${encodeURIComponent(p.price)}')">በቴሌግራም ይዘዙ</button></div></article>`).join('')}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function order(n,p){let msg=`ሰላም፣ ${decodeURIComponent(n)} በ ${decodeURIComponent(p)} ብር መግዛት እፈልጋለሁ።`;location.href='https://t.me/nurimusama586?text='+encodeURIComponent(msg)}
+document.getElementById('sellerForm').addEventListener('submit',async e=>{e.preventDefault();let f=e.target, d=new FormData(f), file=d.get('photo'), image='';if(file&&file.size){if(file.size>1200000){alert('እባክዎ ከ1.2MB ያነሰ ፎቶ ይምረጡ።');return}image=await new Promise(r=>{let fr=new FileReader();fr.onload=()=>r(fr.result);fr.readAsDataURL(file)})}
+let item={seller:d.get('seller'),phone:d.get('phone'),category:d.get('category'),name:d.get('name'),price:d.get('price'),description:d.get('description'),image,created:new Date().toISOString()};
+let arr=read(KEY);arr.push(item);localStorage.setItem(KEY,JSON.stringify(arr));
+let msg=`የምርት ማጽደቂያ ጥያቄ%0Aሻጭ: ${item.seller}%0Aስልክ: ${item.phone}%0Aምርት: ${item.name}%0Aዋጋ: ${item.price} ብር%0Aየመለጠፊያ ክፍያ: 50 ብር`;
+alert('ጥያቄዎ ተቀምጧል። ክፍያውን እና ምርቱን ለማረጋገጥ በቴሌግራም ይላኩ።');
+location.href='https://t.me/nurimusama586?text='+encodeURIComponent(msg);f.reset();});
+document.getElementById('adminToggle').onclick=()=>{let el=document.getElementById('pending');el.classList.toggle('hidden');showPending()};
+function showPending(){let arr=read(KEY),el=document.getElementById('pending');if(!arr.length){el.innerHTML='<p>እስካሁን የተላከ ምርት የለም።</p>';return}el.innerHTML=arr.map((p,i)=>`<div class="panel"><b>${esc(p.name)}</b> — ${esc(p.price)} ብር<br><span class="muted">ሻጭ፦ ${esc(p.seller)} · ${esc(p.phone)}</span><p>${esc(p.description)}</p><button class="btn" onclick="approve(${i})">አጽድቅ</button> <button class="btn outline" onclick="reject(${i})">አስወግድ</button></div>`).join('')}
+function approve(i){let p=read(KEY);if(!p[i])return;let a=read(APPROVED);a.push(p[i]);localStorage.setItem(APPROVED,JSON.stringify(a));p.splice(i,1);localStorage.setItem(KEY,JSON.stringify(p));showPending();render()}
+function reject(i){let p=read(KEY);p.splice(i,1);localStorage.setItem(KEY,JSON.stringify(p));showPending()}
+render();
+</script>
+</body></html>
