@@ -1,3 +1,13 @@
+Skip to content
+my-online-store
+Repository navigation
+Code
+Issues
+Pull requests
+Deploy to Firebase Hosting
+Rename Firebasehosinfyml to firebase-hosting.yml #1
+Workflow file for this run
+.github/workflows/firebase-hosting.yml at a18d6c6
 
 
 name: Deploy to Firebase Hosting
@@ -20,3 +30,16 @@ jobs:
           firebaseServiceAccount: '${{ secrets.FIREBASE_SERVICE_ACCOUNT_NURIOLINE }}'
           channelId: live
           projectId: nurioline
+Footer
+© 2026 GitHub, Inc.
+Footer navigation
+Terms
+Privacy
+Security
+Status
+Community
+Docs
+Contact
+Manage cookies
+Do not share my personal information
+
