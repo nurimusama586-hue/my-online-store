@@ -101,4 +101,24 @@ function approve(i){let p=read(KEY);if(!p[i])return;let a=read(APPROVED);a.push(
 function reject(i){let p=read(KEY);p.splice(i,1);localStorage.setItem(KEY,JSON.stringify(p));showPending()}
 render();
 </script>
-</body></html>
+</body></html>// Import the functions you need from the SDKs you need
+import { initializeApp } from "firebase/app";
+import { getAnalytics } from "firebase/analytics";
+// TODO: Add SDKs for Firebase products that you want to use
+// https://firebase.google.com/docs/web/setup#available-libraries
+
+// Your web app's Firebase configuration
+// For Firebase JS SDK v7.20.0 and later, measurementId is optional
+const firebaseConfig = {
+  apiKey: "AIzaSyBmxg1BEv9ZqI9QFDEvg8yjcoz9AWdjNwY",
+  authDomain: "nurioline.firebaseapp.com",
+  projectId: "nurioline",
+  storageBucket: "nurioline.firebasestorage.app",
+  messagingSenderId: "41384440164",
+  appId: "1:41384440164:web:0a2f06bc8aa9714c138a71",
+  measurementId: "G-TC9KLZQXZX"
+};
+
+// Initialize Firebase
+const app = initializeApp(firebaseConfig);
+const analytics = getAnalytics(app);
