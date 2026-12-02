@@ -218,4 +218,45 @@ document.getElementById('sellerForm').addEventListener('submit', async e => {
     btn.disabled = false;
   }
 });
+<!-- የምርቶች ዝርዝር የሚታይበት ቦታ -->
+<section id="firebase-products" style="max-width:1120px; margin:20px auto; padding:0 16px;">
+  <h2>አዳዲስ ምርቶች</h2>
+  <div id="product-list">መረጃው እየተጫነ ነው...</div>
+</section>
+
+<script type="module">
+  import { initializeApp } from "https://gstatic.com";
+  import { getFirestore, collection, getDocs } from "https://gstatic.com";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyBcQ8J6_F20oS1B533P3h85751r_kR53v0",
+    authDomain: "://firebaseapp.com",
+    projectId: "nurioline",
+    storageBucket: "nurioline.firebasestorage.app",
+    messagingSenderId: "41384440164",
+    appId: "1:41384440164:web:b037a87216b859a8d8d676",
+    measurementId: "G-99F0G78K3S"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const db = getFirestore(app);
+
+  async function loadProducts() {
+    const listDiv = document.getElementById("product-list");
+    listDiv.innerHTML = "";
+
+    const querySnapshot = await getDocs(collection(db, "Start collection"));
+    querySnapshot.forEach((doc) => {
+      const data = doc.data();
+      listDiv.innerHTML += `
+        <div style="border: 1px solid #ddd; border-radius: 8px; padding: 14px; margin: 10px 0; background: #fff;">
+          <h3 style="margin:0 0 6px 0;">${data.name}</h3>
+          <p style="margin:0; color:green;">ሁኔታ: <strong>${data.status}</strong></p>
+        </div>
+      `;
+    });
+  }
+
+  loadProducts();
+</script>
 
