@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="am">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nuri Online Market</title>
+<style>
+:root{--gold:#f5b900}*{box-sizing:border-box}body{margin:0;font-family:system-ui,"Noto Sans Ethiopic",Arial,sans-serif;background:#f7f7f7;color:#171717}
+header{background:#101010;color:#fff;padding:16px;display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.brand{font-size:24px;font-weight:900;color:var(--gold)}.brand small{display:block;color:#fff;font-size:12px;font-weight:500;margin-top:4px}
+nav{background:var(--gold);padding:12px;display:flex;justify-content:center;gap:18px;flex-wrap:wrap;font-weight:800}nav a{color:#111;text-decoration:none}
+main{max-width:1100px;margin:18px auto;padding:0 14px}
+.hero{background:linear-gradient(115deg,#111,#38301a);color:#fff;border:2px solid var(--gold);border-radius:16px;padding:24px;display:grid;grid-template-columns:1.5fr 1fr;gap:16px;align-items:center}
+.hero h1{font-size:clamp(26px,5vw,44px);color:var(--gold);margin:0 0 10px}
+.pill{display:inline-block;background:var(--gold);color:#111;padding:7px 12px;border-radius:20px;font-weight:900;margin:3px;font-size:13px}
+.btn{border:0;background:var(--gold);color:#111;padding:11px 15px;border-radius:9px;font-weight:900;cursor:pointer;display:inline-block;text-align:center;text-decoration:none;font-size:14px}
+.btn.dark{background:#171717;color:#fff}.btn.outline{background:#fff;border:1px solid #ccc;color:#111}.btn.green{background:#00a859;color:#fff}.btn.red{background:#dc3545;color:#fff}.btn.blue{background:#0088cc;color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin-top:14px}
+.card{background:#fff;border:1px solid #e8e8e8;border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.photo{height:185px;background:#eee;display:flex;align-items:center;justify-content:center;font-size:56px;overflow:hidden}.photo img{width:100%;height:100%;object-fit:cover}
+.cardbody{padding:14px;flex:1;display:flex;flex-direction:column;justify-content:space-between}
+.badge{background:#fff6d7;color:#8a6500;font-size:12px;font-weight:700;padding:3px 8px;border-radius:6px;width:fit-content}
+.price{font-size:18px;font-weight:900;margin:8px 0}.panel{background:#fff;border:1px solid #e8e8e8;border-radius:14px;padding:18px;margin-top:22px}
+form{display:grid;gap:12px}label{font-weight:700;font-size:14px}input,textarea,select{width:100%;padding:11px;border:1px solid #ccc;border-radius:8px;font:inherit;margin-top:4px}
+.muted{color:#666;font-size:13px}.row{display:flex;gap:10px;flex-wrap:wrap}.row>*{flex:1}
+footer{margin-top:36px;background:#111;color:#fff;padding:22px;text-align:center;line-height:1.8}.hidden{display:none!important}
+.notice{background:#fff6d7;border:1px solid #f0d57a;border-radius:10px;padding:12px;line-height:1.6;margin-bottom:14px}
+.admin-item{border:1px solid #ddd;border-radius:10px;padding:12px;margin-bottom:10px;background:#fafafa;display:flex;gap:12px;flex-wrap:wrap;align-items:center;justify-content:space-between}.admin-item img{width:65px;height:65px;object-fit:cover;border-radius:8px}
+@media(max-width:650px){.hero{grid-template-columns:1fr}header{justify-content:center;text-align:center}}
+</style>
+</head>
+<body>
+<header><div class="brand">🛒 Nuri Online Market<small>የሚገዙበትም የሚሸጡበትም — ሁሉም በአንድ ቦታ!</small></div><div>📞 0919445157</div></header>
+<nav><a href="#home">መነሻ</a><a href="#products">ምርቶችን ይግዙ</a><a href="#sell">ምርት ለመሸጥ ይለጥፉ</a><a href="#contact">አግኙን</a></nav>
+<main id="home">
+<section class="hero"><div><h1>Nuri Online Market</h1><p>ሻጮች ምርታችሁን በቀላሉ ለጥፋችሁ ሽጡ፤ ገዢዎች ደግሞ የፈለጋችሁትን ዕቃ እዚህ ገብታችሁ በተመጣጣኝ ዋጋ ግዙ!</p><span class="pill">የመለጠፊያ ክፍያ 50 ብር</span><span class="pill">0% ኮሚሽን</span><br><br><div style="display:flex;gap:8px;flex-wrap:wrap"><a href="#products" class="btn">🛍️ ምርቶችን ይግዙ</a><a href="#sell" class="btn outline">➕ ምርትዎን ይለጥፉ</a><a href="https://t.me" target="_blank" class="btn blue">📢 የቴሌግራም ቻናላችን</a></div></div><div style="font-size:80px;text-align:center">🛍️📦📱</div></section>
+<h2 id="products">🛍️ ለሽያጭ የቀረቡ ምርቶች</h2><div class="muted">ምርቶች ከአስተዳዳሪው ፈቃድ በኋላ ይታያሉ። ለመግዛት «ይዘዙ / ይግዙ» የሚለውን ይጫኑ።</div>
+<div class="grid" id="productGrid"><div class="card"><div class="photo">👟</div><div class="cardbody"><div><span class="badge">ልብስና ጫማ</span><h3>ዘመናዊ ጫማ</h3><p class="muted">ጥራት ያለው ዘመናዊ ጫማ</p></div><div><div class="price">1,250 ብር</div><a href="https://t.me" target="_blank" class="btn" style="width:100%">ይዘዙ / ይግዙ</a></div></div></div><div class="card"><div class="photo">📱</div><div class="cardbody"><div><span class="badge">ስልክና ኤሌክትሮኒክስ</span><h3>ስማርት ስልክ</h3><p class="muted">አዲስ ስማርት ስልክ በተመጣጣኝ ዋጋ</p></div><div><div class="price">14,500 ብር</div><a href="https://t.me" target="_blank" class="btn" style="width:100%">ይዘዙ / ይግዙ</a></div></div></div><div class="card"><div class="photo">🍳</div><div class="cardbody"><div><span class="badge">የቤት እቃዎች</span><h3>የቤት መገልገያ እቃ</h3><p class="muted">ጠንካራ እና ዘመናዊ የቤት እቃ</p></div><div><div class="price">2,800 ብር</div><a href="https://t.me" target="_blank" class="btn" style="width:100%">ይዘዙ / ይግዙ</a></div></div></div></div>
+<section class="panel" id="sell"><h2>➕ ምርትዎን ለመሸጥ ይለጥፉ</h2><div class="notice"><b>የመለጠፊያ ክፍያ፦ 50 ብር ብቻ (0% ኮሚሽን!)</b><br>ወደ Telebirr ቁጥር <b>0919445157</b> 50 ብር ይላኩ። ከዚያ የቴሌብር የደረሰኝ ቁጥሩን (Transaction ID) ከታች ጽፈው ይላኩ።</div><form id="sellerForm"><label>የሻጭ ስም<input name="seller" required placeholder="ሙሉ ስም"></label><div class="row"><label>ስልክ ቁጥር<input name="phone" required inputmode="tel" placeholder="09..."></label><label>የምርት ምድብ<select name="category"><option>ልብስና ጫማ</option><option>ስልክና ኤሌክትሮኒክስ</option><option>የቤት እቃዎች</option><option>ውበት</option><option>ሌሎች</option></select></label></div><label>የምርት ስም<input name="name" required placeholder="የምርቱ ስም"></label><div class="row"><label>ዋጋ (ብር)<input name="price" required type="number" min="1" placeholder="1000"></label><label>የምርት ፎቶ<input name="photo" type="file" accept="image/*"></label></div><label>የቴሌብር ደረሰኝ ቁጥር (Transaction ID)<input name="telebirrRef" required placeholder="የደረሰኝ ቁጥር እዚህ ይጻፉ"></label><label>መግለጫ<textarea name="description" placeholder="ስለ ምርቱ አጭር መረጃ..."></textarea></label><button class="btn" type="submit" id="submitBtn">ለማጽደቅ ላክ</button><p id="formStatus" style="font-weight:bold"></p></form></section>
+<section class="panel hidden" id="adminSection" style="border:2px solid #111"><h2>🔐 የአስተዳዳሪ መቆጣጠሪያ</h2><div id="adminLoginBox"><p class="muted">የአስተዳዳሪ ሚስጥር ቁጥር (PIN) ያስገቡ፦</p><div class="row"><input type="password" id="adminPinInput" inputmode="numeric" placeholder="PIN ያስገቡ"><button class="btn dark" id="adminLoginBtn" style="flex:0.4">ግባ</button></div><p id="adminAuthMsg" style="color:#dc3545;font-size:13px"></p></div><div id="adminDashboard" class="hidden"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px"><span style="color:#00a859;font-weight:bold">✅ እንደ አስተዳዳሪ ገብተዋል</span><button class="btn outline" id="adminLogoutBtn">ውጣ</button></div><div id="pendingList"><p class="muted">ምርቶች እየመጡ ነው...</p></div></div></section>
+<section class="panel" id="contact"><h2>📩 አግኙን እና ቻናላችንን ይቀላቀሉ</h2><div style="display:flex;gap:10px;flex-wrap:wrap"><a href="https://t.me" target="_blank" class="btn blue">📢 የቴሌግራም ቻናላችን</a><a href="https://t.me" target="_blank" class="btn">💬 በቴሌግራም ያናግሩን (@nurimusama586)</a></div></section>
+</main>
+<footer>🛡️ የሻጭ ምርቶች በፈቃድ ብቻ ይታያሉ<br>💳 Telebirr: 0919445157 · 0% ኮሚሽን (የመለጠፊያ 50 ብር ብቻ)<br>© Nuri Online Market · <span id="openAdminBtn" style="color:#f5b900;cursor:pointer;text-decoration:underline">🔐 አድሚን (Admin)</span></footer>
+<script type="module">
+import { initializeApp } from "https://gstatic.com";
+import { getFirestore, collection, addDoc, onSnapshot, doc, updateDoc, deleteDoc } from "https://gstatic.com";
+const db = getFirestore(initializeApp({apiKey:"AIzaSyBmxg1BEv9ZqI9QFDEvg8yjcoz9AWdjNwY",authDomain:"://firebaseapp.com",projectId:"nurioline",storageBucket:"nurioline.firebasestorage.app",messagingSenderId:"41384440164",appId:"1:41384440164:web:0a2f06bc8aa9714c138a71"})), productsRef = collection(db, "products"), ADMIN_PIN = "121312";
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+window.orderProduct = (n, p) => window.open('https://t.me?text=' + encodeURIComponent(`ሰላም፣ "${n}" በ ${p} ብር መግዛት እፈልጋለሁ።`), '_blank');
+const compressImage = f => new Promise(res => { if(!f||!f.size) return res(''); const r=new FileReader(); r.onload=e=>{const i=new Image(); i.onload=()=>{const c=document.createElement('canvas'),s=450/i.width; c.width=i.width>450?450:i.width; c.height=i.width>450?i.height*s:i.height; c.getContext('2d').drawImage(i,0,0,c.width,c.height); res(c.toDataURL('image/jpeg',0.65));}; i.onerror=()=>res(''); i.src=e.target.result;}; r.onerror=()=>res(''); r.readAsDataURL(f); });
