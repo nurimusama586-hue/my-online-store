@@ -1,4 +1,45 @@
-<
+<!doctype html>
+<html lang="am">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#111111">
+<title>Nuri Online Market</title>
+<style>
+:root{--gold:#f5b900;--black:#111;--muted:#666;--line:#e8e8e8}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,"Noto Sans Ethiopic",Arial,sans-serif;background:#f7f7f7;color:#171717}
+header{background:#101010;color:#fff;padding:16px max(16px,calc((100% - 1120px)/2));display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.brand{font-size:25px;font-weight:900;color:var(--gold);line-height:1.05}.brand small{display:block;color:white;font-size:12px;font-weight:500;margin-top:5px}
+nav{background:var(--gold);padding:12px 16px;display:flex;justify-content:center;gap:20px;flex-wrap:wrap;font-weight:800}
+nav a{color:#171717;text-decoration:none}
+main{max-width:1120px;margin:20px auto;padding:0 14px}
+.hero{background:linear-gradient(115deg,#111,#38301a);color:white;border:2px solid var(--gold);border-radius:18px;padding:28px;display:grid;grid-template-columns:1.5fr 1fr;gap:20px;align-items:center}
+.hero h1{font-size:clamp(27px,5vw,48px);color:var(--gold);margin:0 0 10px}.hero p{font-size:18px;line-height:1.7}
+.pill{display:inline-block;background:var(--gold);color:#111;padding:9px 14px;border-radius:20px;font-weight:900;margin:4px}
+.btn{border:0;background:var(--gold);color:#111;padding:11px 16px;border-radius:10px;font-weight:900;cursor:pointer;display:inline-block;text-align:center;text-decoration:none;font-size:14px}
+.btn.dark{background:#171717;color:#fff}.btn.outline{background:white;border:1px solid #ccc;color:#111}.btn.green{background:#00a859;color:#fff}.btn.red{background:#dc3545;color:#fff}
+h2{font-size:22px;margin:28px 0 14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin-top:14px}
+.card{background:white;border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 2px 8px #0000000a;display:flex;flex-direction:column}
+.photo{height:190px;background:#eee;display:flex;align-items:center;justify-content:center;font-size:58px;overflow:hidden}
+.photo img{width:100%;height:100%;object-fit:cover}
+.cardbody{padding:14px;flex:1;display:flex;flex-direction:column;justify-content:space-between}
+.badge{display:inline-block;background:#fff6d7;color:#8a6500;font-size:12px;font-weight:700;padding:3px 8px;border-radius:6px;margin-bottom:6px;width:fit-content}
+.price{font-size:19px;font-weight:900;margin:8px 0;color:#111}
+.panel{background:white;border:1px solid var(--line);border-radius:14px;padding:18px;margin-top:24px}
+form{display:grid;gap:12px}label{font-weight:750;font-size:14px}input,textarea,select{width:100%;padding:12px;border:1px solid #ccc;border-radius:9px;font:inherit;background:white;margin-top:4px}
+textarea{min-height:75px}.muted{color:var(--muted);font-size:13px;line-height:1.6}
+.row{display:flex;gap:10px;flex-wrap:wrap}.row>*{flex:1}
+footer{margin-top:40px;background:#111;color:white;padding:24px;text-align:center;line-height:1.8}
+.hidden{display:none!important}
+.notice{background:#fff6d7;border:1px solid #f0d57a;border-radius:10px;padding:12px;line-height:1.7;margin-bottom:14px}
+.admin-item{border:1px solid #ddd;border-radius:10px;padding:12px;margin-bottom:12px;background:#fafafa;display:flex;gap:12px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+.admin-item img{width:70px;height:70px;object-fit:cover;border-radius:8px;background:#eee}
+@media(max-width:650px){.hero{grid-template-columns:1fr}.hero p{font-size:16px}header{justify-content:center;text-align:center}}
+</style>
+</head>
+<body>
+<header>
   <div class="brand">🛒 Nuri Online Market<small>ሁሉም ነገር በአንድ ቦታ!</small></div>
   <div>📞 0919445157</div>
 </header>
@@ -14,7 +55,8 @@
  <div>
    <h1>Nuri Online Market</h1>
    <p>ምርትዎን ይለጥፉ፣ ደንበኛ ያግኙ፣ በቀላሉ ይሽጡ!</p>
-   <span class="pill">የመለጠፊያ ክፍያ 50 ብር</span><span class="pill">የሽያጭ ኮሚሽን 10%</span><br><br>
+   <span class="pill">የመለጠፊያ ክፍያ 50 ብር</span>
+   <span class="pill">0% ኮሚሽን (ምንም ኮሚሽን የለም)</span><br><br>
    <a href="#sell" class="btn">ምርት ለመለጠፍ</a>
  </div>
  <div style="font-size:90px;text-align:center">🛍️📦📱</div>
@@ -22,12 +64,14 @@
 
 <h2 id="products">🛍️ የተፈቀዱ ምርቶች</h2>
 <div class="muted">ምርቶች ከአስተዳዳሪው ፈቃድ በኋላ ብቻ ይታያሉ።</div>
-<div class="grid" id="productGrid"><p class="muted">ምርቶች በመጫን ላይ ናቸው...</p></div>
+<div class="grid" id="productGrid">
+  <p class="muted">ምርቶች በመጫን ላይ ናቸው...</p>
+</div>
 
 <section class="panel" id="sell">
 <h2>➕ ምርትዎን ይለጥፉ</h2>
 <div class="notice">
-  <b>የመለጠፊያ ክፍያ፦ 50 ብር</b><br>
+  <b>የመለጠፊያ ክፍያ፦ 50 ብር ብቻ (0% ኮሚሽን!)</b><br>
   ወደ Telebirr ቁጥር <b>0919445157</b> 50 ብር ይላኩ። ከዚያ የቴሌብር የደረሰኝ ቁጥሩን (Transaction ID) ከታች ጽፈው ይላኩ፤ ወይም ማረጋገጫውን በቴሌግራም ይላኩ። ክፍያው እስኪረጋገጥ ድረስ ምርቱ አይታይም።
 </div>
 
@@ -57,53 +101,50 @@
 </form>
 </section>
 
-<!-- የአስተዳዳሪ (Admin) መግቢያ እና ማጽደቂያ -->
-<section class="panel" id="adminSection">
-<h2>🔐 የአስተዳዳሪ ማጽደቂያ</h2>
-<p class="muted">ይህ ክፍል ለድረ-ገጹ ባለቤት ብቻ የተጠበቀ ነው። ክፍያዎችን ለማጽደቅ በአስተዳዳሪ ኢሜይልዎ ይግቡ።</p>
+<!-- የተደበቀ የአስተዳዳሪ (Admin) መግቢያ እና ማጽደቂያ -->
+<section class="panel hidden" id="adminSection" style="border:2px solid #111">
+<h2>🔐 የአስተዳዳሪ መቆጣጠሪያ</h2>
 
 <div id="adminLoginBox">
+  <p class="muted">ለመግባት የአስተዳዳሪ ሚስጥር ቁጥር (PIN) ያስገቡ፦</p>
   <div class="row">
-    <input type="email" id="adminEmail" placeholder="የአስተዳዳሪ ኢሜይል">
-    <input type="password" id="adminPass" placeholder="የይለፍ ቃል (Password)">
+    <input type="password" id="adminPinInput" inputmode="numeric" placeholder="ሚስጥር ቁጥር (PIN) ያስገቡ">
+    <button class="btn dark" id="adminLoginBtn" style="flex:0.4">ግባ</button>
   </div>
-  <br>
-  <button class="btn dark" id="adminLoginBtn">ግባ (Admin Login)</button>
-  <button class="btn outline" id="adminRegisterBtn">አዲስ ፓስወርድ ፍጠር (First Time)</button>
-  <p id="adminAuthMsg" style="color:#dc3545;font-size:13px"></p>
+  <p id="adminAuthMsg" style="color:#dc3545;font-size:13px;margin-top:8px"></p>
 </div>
 
 <div id="adminDashboard" class="hidden">
-  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
-    <span style="color:#00a859;font-weight:bold">✅ እንደ አስተዳዳሪ ገብተዋል</span>
-    <button class="btn outline" id="adminLogoutBtn">ውጣ</button>
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;border-bottom:1px solid #eee;padding-bottom:10px">
+    <span style="color:#00a859;font-weight:bold">✅ እንደ አስተዳዳሪ ገብተዋል (Gmail Connected)</span>
+    <button class="btn outline" id="adminLogoutBtn">ዝጋ / ውጣ</button>
   </div>
-  <div id="pending"></div>
+  <h3>የተላኩና ያሉ ምርቶች ዝርዝር</h3>
+  <div id="pendingList"><p class="muted">በመጫን ላይ...</p></div>
 </div>
 </section>
 
 <section class="panel" id="contact">
   <h2>📩 አግኙን</h2>
   <p>የትዕዛዝና የክፍያ ጥያቄዎች በቴሌግራም ይላኩ።</p>
-  <a href="https://t.me/nurimusama586" target="_blank" rel="noopener" class="btn">Telegram: @nurimusama586</a>
+  <a href="https://t.me" target="_blank" rel="noopener" class="btn">Telegram: @nurimusama586</a>
 </section>
 </main>
 
 <footer>
   🛡️ የሻጭ ምርቶች በፈቃድ ብቻ ይታያሉ<br>
-  💳 Telebirr: 0919445157 · የሽያጭ ኮሚሽን 10%<br>
-  © Nuri Online Market
+  💳 Telebirr: 0919445157 · 0% ኮሚሽን (የመለጠፊያ 50 ብር ብቻ)<br>
+  <span id="secretTrigger" style="cursor:pointer;user-select:none">© Nuri Online Market</span>
 </footer>
 
 <script type="module">
 import { initializeApp } from "https://gstatic.com";
-import { getAuth, signInWithEmailAndPassword, createUserWithEmailAndPassword, onAuthStateChanged, signOut } from "https://gstatic.com";
+import { getAuth, signInWithEmailAndPassword, signOut } from "https://gstatic.com";
 import { getFirestore, collection, addDoc, onSnapshot, doc, updateDoc, deleteDoc, query, orderBy } from "https://gstatic.com";
-import { getStorage, ref, uploadBytes, getDownloadURL } from "https://gstatic.com";
 
 const firebaseConfig = {
   apiKey: "AIzaSyBmxg1BEv9ZqI9QFDEvg8yjcoz9AWdjNwY",
-  authDomain: "nurioline.firebaseapp.com",
+  authDomain: "://firebaseapp.com",
   projectId: "nurioline",
   storageBucket: "nurioline.firebasestorage.app",
   messagingSenderId: "41384440164",
@@ -111,117 +152,54 @@ const firebaseConfig = {
   measurementId: "G-TC9KLZQXZX"
 };
 
+// 1. እዚህ ጋር የራስህን ሚስጥራዊ ቁጥር (PIN) እና ጂሜይል ፓስወርድ አስገባ
+const ADMIN_PIN = "123456"; 
 const ADMIN_EMAIL = "nurimusama586@gmail.com";
+const ADMIN_PASSWORD = "YOUR_FIREBASE_PASSWORD";
 
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 const db = getFirestore(app);
-const storage = getStorage(app);
 
-const starter = [
-  {name:'ልብስና ጫማ',price:'1,250',category:'ፋሽን',emoji:'👟'},
-  {name:'ስልክ',price:'14,500',category:'ኤሌክትሮኒክስ',emoji:'📱'},
-  {name:'የቤት እቃ',price:'2,800',category:'ቤት',emoji:'🍳'},
-  {name:'የውበት ዕቃ',price:'950',category:'ውበት',emoji:'💄'},
-  {name:'የምግብ እቃ',price:'650',category:'ምግብ',emoji:'🥬'}
+const starterProducts = [
+  {name:'ዘመናዊ ጫማ', price:'1,250', category:'ልብስና ጫማ', emoji:'👟', description:'ጥራት ያለው ዘመናዊ ጫማ', phone:'0919445157'},
+  {name:'ስማርት ስልክ', price:'14,500', category:'ስልክና ኤሌክትሮኒክስ', emoji:'📱', description:'አዲስ ስማርት ስልክ በተመጣጣኝ ዋጋ', phone:'0919445157'},
+  {name:'የቤት መገልገያ እቃ', price:'2,800', category:'የቤት እቃዎች', emoji:'🍳', description:'ጠንካራ እና ዘመናዊ የቤት እቃ', phone:'0919445157'}
 ];
 
-function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function esc(s) {
+  return String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
 
-window.order = (n, p) => {
-  let msg = `ሰላም፣ ${decodeURIComponent(n)} በ ${decodeURIComponent(p)} ብር መግዛት እፈልጋለሁ።`;
-  location.href = 'https://t.me/nurimusama586?text=' + encodeURIComponent(msg);
+window.orderProduct = (name, price, phone) => {
+  const msg = `ሰላም፣ በNuri Online Market ላይ የለጠፉትን "${name}" በ ${price} ብር መግዛት እፈልጋለሁ።`;
+  window.open('https://t.me?text=' + encodeURIComponent(msg), '_blank');
 };
 
-// ሻጮች ምርት ሲልኩ ወደ Firebase መጫን
-document.getElementById('sellerForm').addEventListener('submit', async e => {
-  e.preventDefault();
-  const f = e.target;
-  const btn = document.getElementById('submitBtn');
-  const statusEl = document.getElementById('formStatus');
-  const d = new FormData(f);
-  const file = d.get('photo');
-
-  btn.disabled = true;
-  statusEl.style.color = '#f5b900';
-  statusEl.textContent = 'በመላክ ላይ ነው... እባክዎ ይጠብቁ...';
-
-  try {
-    let imageUrl = '';
-    if (file && file.size > 0) {
-      const storageRef = ref(storage, 'products/' + Date.now() + '_' + file.name);
-      await uploadBytes(storageRef, file);
-      imageUrl = await getDownloadURL(storageRef);
+function compressImage(file) {
+  return new Promise((resolve) => {
+    if (!file || file.size === 0) {
+      resolve('');
+      return;
     }
-
-    const item = {
-      seller: d.get('seller'),
-      phone: d.get('phone'),
-      category: d.get('category'),
-      name: d.get('name'),
-      price: d.get('price'),
-      telebirrRef: d.get('telebirrRef'),
-      description: d.get('description'),
-      image: imageUrl,
-      status: 'pending',
-      createdAt: Date.now()
+    const reader = new FileReader();
+    reader.onload = (e) => {
+      const img = new Image();
+      img.onload = () => {
+        const canvas = document.createElement('canvas');
+        const MAX_WIDTH = 500;
+        const scale = MAX_WIDTH / img.width;
+        canvas.width = img.width > MAX_WIDTH ? MAX_WIDTH : img.width;
+        canvas.height = img.width > MAX_WIDTH ? img.height * scale : img.height;
+        const ctx = canvas.getContext('2d');
+        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+        resolve(canvas.toDataURL('image/jpeg', 0.7));
+      };
+      img.onerror = () => resolve('');
+      img.src = e.target.result;
     };
-
-    await addDoc(collection(db, 'products'), item);
-
-    statusEl.style.color = '#00a859';
-    statusEl.textContent = '✅ ተልኳል! ክፍያው እንደተረጋገጠ ምርትዎ ይታያል።';
-    
-    let msg = `የምርት ማጽደቂያ ጥያቄ%0Aሻጭ: ${item.seller}%0Aስልክ: ${item.phone}%0Aምርት: ${item.name}%0Aዋጋ: ${item.price} ብር%0Aቴሌብር ID: ${item.telebirrRef}`;
-    alert('ጥያቄዎ በተሳካ ሁኔታ ተልኳል። ክፍያውን ለማረጋገጥ ወደ ቴሌግራም ይላኩ።');
-    f.reset();
-    location.href = 'https://t.me/nurimusama586?text=' + encodeURIComponent(msg);
-  } catch (err) {
-    statusEl.style.color = '#dc3545';
-    statusEl.textContent = 'ስህተት ተፈጥሯል፦ ' + err.message;
-  } finally {
-    btn.disabled = false;
-  }
-});
-<!-- የምርቶች ዝርዝር የሚታይበት ቦታ -->
-<section id="firebase-products" style="max-width:1120px; margin:20px auto; padding:0 16px;">
-  <h2>አዳዲስ ምርቶች</h2>
-  <div id="product-list">መረጃው እየተጫነ ነው...</div>
-</section>
-
-<script type="module">
-  import { initializeApp } from "https://gstatic.com";
-  import { getFirestore, collection, getDocs } from "https://gstatic.com";
-
-  const firebaseConfig = {
-    apiKey: "AIzaSyBcQ8J6_F20oS1B533P3h85751r_kR53v0",
-    authDomain: "://firebaseapp.com",
-    projectId: "nurioline",
-    storageBucket: "nurioline.firebasestorage.app",
-    messagingSenderId: "41384440164",
-    appId: "1:41384440164:web:b037a87216b859a8d8d676",
-    measurementId: "G-99F0G78K3S"
-  };
-
-  const app = initializeApp(firebaseConfig);
-  const db = getFirestore(app);
-
-  async function loadProducts() {
-    const listDiv = document.getElementById("product-list");
-    listDiv.innerHTML = "";
-
-    const querySnapshot = await getDocs(collection(db, "Start collection"));
-    querySnapshot.forEach((doc) => {
-      const data = doc.data();
-      listDiv.innerHTML += `
-        <div style="border: 1px solid #ddd; border-radius: 8px; padding: 14px; margin: 10px 0; background: #fff;">
-          <h3 style="margin:0 0 6px 0;">${data.name}</h3>
-          <p style="margin:0; color:green;">ሁኔታ: <strong>${data.status}</strong></p>
-        </div>
-      `;
-    });
-  }
-
-  loadProducts();
-</script>
+    reader.onerror = () => resolve('');
+    reader.readAsDataURL(file);
+  });
+}
 
