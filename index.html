@@ -116,7 +116,7 @@ footer{margin-top:40px;background:#111;color:white;padding:24px;text-align:cente
 
 <div id="adminDashboard" class="hidden">
   <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;border-bottom:1px solid #eee;padding-bottom:10px">
-    <span style="color:#00a859;font-weight:bold">✅ እንደ አስተዳዳሪ ገብተዋል (Gmail Connected)</span>
+    <span style="color:#00a859;font-weight:bold">✅ እንደ አስተዳዳሪ ገብተዋል</span>
     <button class="btn outline" id="adminLogoutBtn">ዝጋ / ውጣ</button>
   </div>
   <h3>የተላኩና ያሉ ምርቶች ዝርዝር</h3>
@@ -139,7 +139,6 @@ footer{margin-top:40px;background:#111;color:white;padding:24px;text-align:cente
 
 <script type="module">
 import { initializeApp } from "https://gstatic.com";
-import { getAuth, signInWithEmailAndPassword, signOut } from "https://gstatic.com";
 import { getFirestore, collection, addDoc, onSnapshot, doc, updateDoc, deleteDoc, query, orderBy } from "https://gstatic.com";
 
 const firebaseConfig = {
@@ -152,14 +151,12 @@ const firebaseConfig = {
   measurementId: "G-TC9KLZQXZX"
 };
 
-// 1. እዚህ ጋር የራስህን ሚስጥራዊ ቁጥር (PIN) እና ጂሜይል ፓስወርድ አስገባ
+// የአድሚን ሚስጥር ቁጥር (PIN)
 const ADMIN_PIN = "123456"; 
-const ADMIN_EMAIL = "nurimusama586@gmail.com";
-const ADMIN_PASSWORD = "YOUR_FIREBASE_PASSWORD";
 
 const app = initializeApp(firebaseConfig);
-const auth = getAuth(app);
 const db = getFirestore(app);
+const productsRef = collection(db, "products");
 
 const starterProducts = [
   {name:'ዘመናዊ ጫማ', price:'1,250', category:'ልብስና ጫማ', emoji:'👟', description:'ጥራት ያለው ዘመናዊ ጫማ', phone:'0919445157'},
@@ -187,13 +184,13 @@ function compressImage(file) {
       const img = new Image();
       img.onload = () => {
         const canvas = document.createElement('canvas');
-        const MAX_WIDTH = 500;
+        const MAX_WIDTH = 450;
         const scale = MAX_WIDTH / img.width;
         canvas.width = img.width > MAX_WIDTH ? MAX_WIDTH : img.width;
         canvas.height = img.width > MAX_WIDTH ? img.height * scale : img.height;
         const ctx = canvas.getContext('2d');
         ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-        resolve(canvas.toDataURL('image/jpeg', 0.7));
+        resolve(canvas.toDataURL('image/jpeg', 0.65));
       };
       img.onerror = () => resolve('');
       img.src = e.target.result;
@@ -203,3 +200,9 @@ function compressImage(file) {
   });
 }
 
+// 1. ምርቶችን ከ Database ማንበብና ማሳየት
+const grid = document.getElementById('productGrid');
+const pendingList = document.getElementById('pendingList');
+
+onSnapshot(productsRef, (snapshot) => {
+  const allItems = [];
