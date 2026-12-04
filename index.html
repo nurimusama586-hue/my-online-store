@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="am">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nuri Online Market</title>
+<style>
+body{font-family:sans-serif;background:#f0f4f8;margin:0;padding-bottom:30px;color:#222}
+header{background:#0f4c81;color:#fff;text-align:center;padding:18px}
+nav{display:flex;justify-content:center;gap:8px;background:#fff;padding:10px;box-shadow:0 2px 5px #0001}
+nav button{padding:8px 14px;border:none;border-radius:20px;background:#e2e8f0;font-weight:bold;cursor:pointer}
+nav button.act{background:#0f4c81;color:#fff}
+.box{max-width:500px;margin:15px auto;padding:0 12px}
+.card{background:#fff;border-radius:12px;padding:12px;margin-bottom:12px;box-shadow:0 2px 6px #0001}
+.card img{width:100%;height:190px;object-fit:cover;border-radius:8px;background:#e2e8f0}
+.fee{background:#fff3cd;border:1px solid #ffe69c;padding:10px;border-radius:8px;margin-bottom:10px;font-size:14px}
+input,button.btn{width:100%;padding:10px;margin:6px 0;border-radius:8px;border:1px solid #ccc;box-sizing:border-box}
+button.btn{background:#198754;color:#fff;border:none;font-weight:bold;cursor:pointer}
+button.btn:disabled{background:#94a3b8;cursor:not-allowed}
+button.del{background:#dc3545}
+footer{text-align:center;padding:15px;background:#1e293b;color:#fff;margin-top:25px;font-size:14px}
+</style>
+</head>
+<body>
+<header><h2>🛒 Nuri Online Market</h2><small>በቀላሉ ይግዙ • በነፃነት ይሽጡ</small></header>
+<nav><button class="act" onclick="tab('m',this)">ገበያ</button><button onclick="tab('s',this)">+ ምርት ልጠፍ (50 ብር)</button><button onclick="tab('a',this)">አስተዳዳሪ</button></nav>
+<div class="box">
+  <div id="m" class="sec"><p style="text-align:center">ምርቶች እየመጡ ነው...</p></div>
+  <form id="s" class="sec card" style="display:none">
+    <h3>ምርት / መዝሙር መለጠፊያ</h3>
+    <div class="fee">💳 <b>የመለጠፊያ ክፍያ፦ 50 ብር</b><br>በቴሌብር <b>0919445157</b> ከፍለው የደረሰኝ ቁጥሩን (Ref No) ከታች ያስገቡ።</div>
+    <input id="n" placeholder="የምርቱ ወይም የመዝሙሩ ስም" required>
+    <input id="p" type="number" placeholder="የመሸጫ ዋጋ (ብር)" required>
+    <input id="ph" placeholder="ስልክ ቁጥር (09...)" required>
+    <input id="tx" placeholder="የ50 ብር የቴሌብር ደረሰኝ ቁጥር" required>
+    <input id="im" type="file" accept="image/*" required>
+    <button class="btn" id="sb">ክፍያ አረጋግጥና ልጠፍ</button>
+    <p id="st" style="font-weight:bold"></p>
+  </form>
+  <div id="a" class="sec" style="display:none">
+    <div id="al" class="card"><input id="ap" type="password" placeholder="የአስተዳዳሪ ኮድ"><button class="btn" onclick="adm()">ግባ</button></div>
+    <div id="apn" style="display:none"></div>
+  </div>
+</div>
+<footer>Nuri Online Market<br>Telebirr: 0919445157<br>© 2026 Nuri Online Market</footer>
+
+<script>
+const FB_DB = "https://googleapis.com";
+const CLOUD_URL = "https://cloudinary.com";
+const UPLOAD_PRESET = "nuri_market";
+
+let items = JSON.parse(localStorage.getItem("nuri_cache")) || [];
+
+const loadProducts = async () => {
+  try {
+    let r = await fetch(FB_DB + "?pageSize=100");
+    if (r.ok) {
+      let d = await r.json();
+      if (d.documents && d.documents.length > 0) {
+        items = d.documents.map(doc => {
+          let f = doc.fields || {};
+          return {
+            docName: doc.name,
+            id: Number(f.id?.integerValue || f.id?.stringValue || Date.now()),
+            n: f.n?.stringValue || "",
+            p: f.p?.stringValue || "",
+            ph: f.ph?.stringValue || "",
+            tx: f.tx?.stringValue || "",
+            im: f.im?.stringValue || ""
+          };
+        }).sort((a, b) => b.id - a.id);
+        localStorage.setItem("nuri_cache", JSON.stringify(items));
+      } else if (d && !d.documents) {
+        items = [];
+        localStorage.setItem("nuri_cache", JSON.stringify(items));
+      }
+    }
+  } catch (e) {
+    console.error(e);
+  }
+  draw();
+};
+
+const tab = (id, b) => {
+  document.querySelectorAll('.sec').forEach(x => x.style.display = 'none');
+  document.querySelectorAll('nav button').forEach(x => x.classList.remove('act'));
+  document.getElementById(id).style.display = 'block';
+  b.classList.add('act');
+  if (id === 'm' || id === 'a') loadProducts();
+  else draw();
+};
+
+const draw = () => {
+  const marketEl = document.getElementById('m');
+  if (items.length === 0) {
+    marketEl.innerHTML = '<div class="card" style="text-align:center">እስካሁን የተለጠፈ ምርት የለም። የመጀመሪያውን ምርት ይለጥፉ!</div>';
+  } else {
+    marketEl.innerHTML = items.map(i => `
+      <div class="card">
+        <img src="${i.im}" alt="${i.n}" onerror="this.src='https://placeholder.com'">
+        <h3>${i.n}</h3>
+        <b style="color:#198754">${i.p} ብር</b>
+        <p>📞 ${i.ph}</p>
+        <button class="btn" onclick="alert('በቴሌብር 0919445157 ይክፈሉ እና ደረሰኙን ለሻጩ (${i.ph}) ይላኩ።')">አሁን ግዛ (Telebirr)</button>
+      </div>
+    `).join('');
+  }
+
+  document.getElementById('apn').innerHTML = items.map(i => `
+    <div class="card">
+      <img src="${i.im}" style="height:75px;width:75px;object-fit:cover;float:right;margin-left:10px">
+      <b>${i.n} (${i.p} ብር)</b><br>
+      <small>📞 ${i.ph}</small><br>
+      <small style="color:#0f4c81">ደረሰኝ: ${i.tx || 'የለም'}</small>
+      <button class="btn del" onclick="del('${i.docName}', ${i.id})">አጥፋ</button>
+    </div>
+  `).join('');
+};
+
+// ፎቶውን በፍጥነት እንዲጫን መጠኑን የሚያስተካክል ተግባር
+const compressImage = (file) => new Promise((resolve) => {
+  const reader = new FileReader();
+  reader.onload = (ev) => {
+    const img = new Image();
+    img.onload = () => {
+      const canvas = document.createElement('canvas');
+      const maxW = 800;
+      const scale = img.width > maxW ? maxW / img.width : 1;
+      canvas.width = img.width * scale;
+      canvas.height = img.height * scale;
+      canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+      canvas.toBlob((blob) => resolve(blob || file), 'image/jpeg', 0.8);
+    };
+    img.onerror = () => resolve(file);
+    img.src = ev.target.result;
+  };
+  reader.onerror = () => resolve(file);
+  reader.readAsDataURL(file);
+});
+
+document.getElementById('s').onsubmit = async (e) => {
+  e.preventDefault();
+  const rawFile = im.files[0];
+  if (!rawFile) return;
+
+  sb.disabled = true;
+  sb.textContent = "እየተጫነ ነው...";
+  st.style.color = "#0f4c81";
+  st.textContent = "⏳ ፎቶው እየተላከ ነው...";
+
+  try {
+    // 1. ፎቶውን ማዘጋጀት እና ወደ Cloudinary መላክ
+    const readyFile = await compressImage(rawFile);
+    const formData = new FormData();
+    formData.append("file", readyFile, "product.jpg");
+    formData.append("upload_preset", UPLOAD_PRESET);
+
+    const uploadRes = await fetch(CLOUD_URL, { method: "POST", body: formData });
+    const uploadData = await uploadRes.json();
+
+    if (!uploadRes.ok || !uploadData.secure_url) {
+      throw new Error("Cloudinary ስህተት፦ " + (uploadData.error?.message || "Preset አልተገኘም"));
+    }
+
+    const imageUrl = uploadData.secure_url;
+    st.textContent = "⏳ መረጃው ዳታቤዝ ውስጥ እየገባ ነው...";
+
+    // 2. ወደ Firebase Firestore ማስገባት
+    const newItem = {
+      id: Date.now(),
+      n: n.value,
+      p: p.value,
+      ph: ph.value,
+      tx: tx.value,
+      im: imageUrl
+    };
+
+    const dbRes = await fetch(FB_DB, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        fields: {
+          id: { integerValue: String(newItem.id) },
+          n: { stringValue: newItem.n },
+          p: { stringValue: newItem.p },
+          ph: { stringValue: newItem.ph },
+          tx: { stringValue: newItem.tx },
+          im: { stringValue: newItem.im }
+        }
+      })
+    });
+
+    const dbData = await dbRes.json();
+    if (!dbRes.ok) {
+      throw new Error("Firebase ፈቃድ ተዘግቷል (" + (dbData.error?.status || dbRes.status) + ")");
+    }
+
+    st.style.color = "green";
+    st.textContent = "✅ በተሳካ ሁኔታ ለሁሉም ሰው ተለጥፏል!";
+    e.target.reset();
+    await loadProducts();
+
+    setTimeout(() => {
+      st.textContent = "";
+      tab('m', document.querySelector('nav button'));
+    }, 1200);
+
+  } catch (err) {
+    st.style.color = "red";
+    st.textContent = "❌ " + err.message;
+  } finally {
+    sb.disabled = false;
+    sb.textContent = "ክፍያ አረጋግጥና ልጠፍ";
+  }
+};
+
+const adm = () => {
+  if (ap.value === "121312") {
+    al.style.display = 'none';
+    apn.style.display = 'block';
+    loadProducts();
+  } else {
+    alert("የተሳሳተ ኮድ!");
+  }
+};
+
+const del = async (docName, id) => {
+  if (confirm("ይጥፋ?")) {
+    if (docName && docName !== "undefined") {
+      await fetch("https://googleapis.com" + docName, { method: "DELETE" });
+    }
+    items = items.filter(x => x.id !== id);
+    localStorage.setItem("nuri_cache", JSON.stringify(items));
+    await loadProducts();
+  }
+};
+
+draw();
+loadProducts();
+</script>
+</body>
+</html>
