@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="am">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nuri Online Market</title>
+<style>
+  * { box-sizing: border-box; }
+  body { font-family: sans-serif; background: #f0f4f8; margin: 0; padding-bottom: 40px; color: #222; }
+  header { background: #0f4c81; color: #fff; text-align: center; padding: 18px 12px; }
+  header h2 { margin: 0 0 4px 0; }
+  nav { display: flex; justify-content: center; gap: 8px; background: #fff; padding: 10px; box-shadow: 0 2px 5px rgba(0,0,0,0.08); position: sticky; top: 0; z-index: 100; }
+  nav button { padding: 9px 14px; border: none; border-radius: 20px; background: #e2e8f0; font-weight: bold; cursor: pointer; font-size: 14px; transition: 0.2s; }
+  nav button.act { background: #0f4c81; color: #fff; }
+  .box { max-width: 500px; margin: 15px auto; padding: 0 12px; }
+  .card { background: #fff; border-radius: 12px; padding: 14px; margin-bottom: 14px; box-shadow: 0 2px 6px rgba(0,0,0,0.06); }
+  .card img { width: 100%; height: 220px; object-fit: cover; border-radius: 8px; background: #e2e8f0; display: block; }
+  .fee { background: #fff3cd; border: 1px solid #ffe69c; padding: 10px; border-radius: 8px; margin-bottom: 12px; font-size: 14px; line-height: 1.5; }
+  input, button.btn { width: 100%; padding: 12px; margin: 6px 0; border-radius: 8px; border: 1px solid #ccc; font-size: 15px; }
+  button.btn { background: #198754; color: #fff; border: none; font-weight: bold; cursor: pointer; }
+  button.btn:disabled { background: #94a3b8; cursor: not-allowed; }
+  button.del { background: #dc3545; margin-top: 10px; }
+  button.refresh-btn { background: #0f4c81; margin-bottom: 12px; padding: 9px; font-size: 14px; }
+  footer { text-align: center; padding: 18px; background: #1e293b; color: #fff; margin-top: 30px; font-size: 14px; line-height: 1.6; }
+</style>
+</head>
+<body>
+
+<header>
+  <h2>🛒 Nuri Online Market</h2>
+  <small>በቀላሉ ይግዙ • በነፃነት ይሽጡ</small>
+</header>
+
+<nav>
+  <button id="btn-m" class="act" onclick="tab('m', this)">ገበያ</button>
+  <button id="btn-s" onclick="tab('s', this)">+ ምርት ልጠፍ (50 ብር)</button>
+  <button id="btn-a" onclick="tab('a', this)">አስተዳዳሪ</button>
+</nav>
+
+<div class="box">
+  <!-- 1. የገበያ ክፍል (ለሁሉም ሰው የሚታይ) -->
+  <div id="m" class="sec">
+    <div id="m-list"><div class="card" style="text-align:center;">⏳ ምርቶች ከኢንተርኔት እየመጡ ነው...</div></div>
+  </div>
+
+  <!-- 2. ምርት መለጠፊያ ፎርም -->
+  <form id="s" class="sec card" style="display:none">
+    <h3 style="margin-top:0;">ምርት / መዝሙር መለጠፊያ</h3>
+    <div class="fee">
+      💳 <b>የመለጠፊያ ክፍያ፦ 50 ብር</b><br>
+      በቴሌብር <b>0919445157</b> ከፍለው የደረሰኝ ቁጥሩን (Ref No) ከታች ያስገቡ።
+    </div>
+    <input id="n" placeholder="የምርቱ ወይም የመዝሙሩ ስም" required>
+    <input id="p" type="number" placeholder="የመሸጫ ዋጋ (ብር)" required>
+    <input id="ph" type="tel" placeholder="ስልክ ቁጥር (09...)" required>
+    <input id="tx" placeholder="የ50 ብር የቴሌብር ደረሰኝ ቁጥር (Ref No)" required>
+    <label style="font-size:13px; color:#444; display:block; margin-top:8px; font-weight:bold;">የምርቱን ፎቶ ይምረጡ፦</label>
+    <input id="im" type="file" accept="image/*" required>
+    <button type="submit" class="btn" id="sb">ክፍያ አረጋግጥና ልጠፍ</button>
+    <p id="st" style="font-weight:bold; text-align:center; margin:8px 0 0;"></p>
+  </form>
+
+  <!-- 3. የአስተዳዳሪ (Admin) ክፍል -->
+  <div id="a" class="sec" style="display:none">
+    <div id="al" class="card">
+      <h4 style="margin-top:0;">የአስተዳዳሪ መግቢያ</h4>
+      <input id="ap" type="password" placeholder="የአስተዳዳሪ ኮድ ያስገቡ">
+      <button type="button" class="btn" onclick="adm()">ግባ</button>
+    </div>
+    <div id="apn" style="display:none"></div>
+  </div>
+</div>
+
+<footer>
+  Nuri Online Market<br>
+  Telebirr: 0919445157<br>
+  © 2026 Nuri Online Market
+</footer>
+
+<script>
+// =========================================================================
+// ⚠️ እዚህ ጋር "YOUR_PROJECT_ID" የሚለውን አጥፍተው የራስዎን Firebase Project ID ያስገቡ!
+const PROJECT_ID = "YOUR_PROJECT_ID";
+// =========================================================================
+
+const ADMIN_CODE = "121312";
+const FB_DB = `https://googleapis.com{PROJECT_ID}/databases/(default)/documents/products`;
+let items = [];
+
+// ከዳታቤዝ ሁሉንም ምርቶች ለሁሉም ሰው ማምጣት
+async function loadProducts() {
+  const mList = document.getElementById('m-list');
+  if (!PROJECT_ID || PROJECT_ID === "YOUR_PROJECT_ID") {
+    mList.innerHTML = '<div class="card" style="color:#dc3545; text-align:center; font-weight:bold;">⚠️ እባክዎ በኮዱ ውስጥ YOUR_PROJECT_ID በሚለው ቦታ የራስዎን Firebase Project ID ያስገቡ!</div>';
+    return;
+  }
+
+  try {
+    const res = await fetch(FB_DB + "?pageSize=100");
+    const data = await res.json();
+
+    if (!res.ok) {
+      throw new Error(data.error?.message || "ዳታቤዝ አልተገኘም");
+    }
+
+    if (data.documents && data.documents.length > 0) {
+      items = data.documents.map(doc => {
+        const f = doc.fields || {};
+        return {
+          docName: doc.name,
+          id: Number(f.id?.integerValue || f.id?.stringValue || 0),
+          n: f.n?.stringValue || "ስም የሌለው",
+          p: f.p?.stringValue || "0",
+          ph: f.ph?.stringValue || "",
+          tx: f.tx?.stringValue || "",
+          im: f.im?.stringValue || ""
+        };
+      }).sort((a, b) => b.id - a.id);
+    } else {
+      items = [];
+    }
+    draw();
+  } catch (err) {
+    mList.innerHTML = `<div class="card" style="color:#dc3545; text-align:center;">❌ ምርቶችን ማምጣት አልተቻለም።<br><small>${err.message}</small><br><button class="btn refresh-btn" style="margin-top:10px;" onclick="loadProducts()">እንደገና ሞክር</button></div>`;
+  }
+}
+
+// ገጾችን መቀያየሪያ
+function tab(id, btn) {
+  document.querySelectorAll('.sec').forEach(x => x.style.display = 'none');
+  document.querySelectorAll('nav button').forEach(x => x.classList.remove('act'));
+  document.getElementById(id).style.display = 'block';
+  btn.classList.add('act');
+  if (id === 'm' || id === 'a') loadProducts();
+}
+
+// ምርቶችን በስክሪን ላይ መሳል
+function draw() {
+  const mList = document.getElementById('m-list');
+  const adminPanel = document.getElementById('apn');
+
+  if (items.length === 0) {
+    mList.innerHTML = '<div class="card" style="text-align:center; padding:30px;">እስካሁን የተለጠፈ ምርት የለም።<br>የመጀመሪያውን ምርት ይለጥፉ!</div>';
+    adminPanel.innerHTML = '<div class="card" style="text-align:center;">ምንም የተለጠፈ ምርት የለም።</div>';
+    return;
+  }
+
+  // ለሁሉም ሰው የሚታይ (ገበያ)
+  mList.innerHTML = `<button type="button" class="btn refresh-btn" onclick="loadProducts()">🔄 አዳዲስ ምርቶችን አድስ</button>` + items.map(i => `
+    <div class="card">
+      <img src="${i.im}" alt="${i.n}">
+      <h3 style="margin:10px 0 5px;">${i.n}</h3>
+      <b style="color:#198754; font-size:18px;">${i.p} ብር</b>
+      <p style="margin:8px 0;">📞 ስልክ፦ <b>${i.ph}</b></p>
+      <button type="button" class="btn" onclick="alert('በቴሌብር 0919445157 ይክፈሉ ወይም ለሻጩ (${i.ph}) ደውለው ይግዙ።')">አሁን ግዛ (Telebirr)</button>
+    </div>
+  `).join('');
+
+  // ለአስተዳዳሪ (Admin) ብቻ የሚታይ
+  adminPanel.innerHTML = `
+    <div class="card" style="background:#e2e8f0; text-align:center;">
+      <b>የአስተዳዳሪ መቆጣጠሪያ (ጠቅላላ ምርቶች፦ ${items.length})</b>
+    </div>
+  ` + items.map(i => `
+    <div class="card" style="overflow:hidden;">
+      <img src="${i.im}" style="height:80px; width:80px; object-fit:cover; float:right; margin-left:10px; border-radius:6px;">
+      <b>${i.n} (${i.p} ብር)</b><br>
+      <small>📞 ${i.ph}</small><br>
+      <small style="color:#0f4c81; font-weight:bold;">🧾 ደረሰኝ (Ref): ${i.tx}</small>
+      <button type="button" class="btn del" onclick="del('${i.docName}')">ምርቱን አጥፋ</button>
+    </div>
+  `).join('');
+}
+
+// ፎቶውን በዝቅተኛ ኢንተርኔትም በፍጥነት እንዲጫን እና ለሁሉም ሰው እንዲታይ አድርጎ የሚያዘጋጅ
+function prepareImage(file) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = (ev) => {
+      const img = new Image();
+      img.onload = () => {
+        const canvas = document.createElement('canvas');
+        const maxW = 500;
+        const scale = img.width > maxW ? maxW / img.width : 1;
+        canvas.width = img.width * scale;
+        canvas.height = img.height * scale;
+        canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+        resolve(canvas.toDataURL('image/jpeg', 0.6));
+      };
+      img.onerror = () => reject(new Error("ፎቶውን ማንበብ አልተቻለም"));
+      img.src = ev.target.result;
+    };
+    reader.onerror = () => reject(new Error("ፋይሉን መክፈት አልተቻለም"));
+    reader.readAsDataURL(file);
+  });
+}
+
+// ምርት መለጠፊያ ፎርም ሲላክ
+document.getElementById('s').onsubmit = async function(e) {
+  e.preventDefault();
+  if (!PROJECT_ID || PROJECT_ID === "YOUR_PROJECT_ID") {
+    alert("እባክዎ መጀመሪያ በኮዱ ውስጥ የራስዎን Firebase Project ID ያስገቡ!");
+    return;
+  }
+
+  const fileInput = document.getElementById('im');
+  const sb = document.getElementById('sb');
+  const st = document.getElementById('st');
+  if (!fileInput.files || !fileInput.files[0]) return;
+
+  sb.disabled = true;
+  sb.textContent = "እየተላከ ነው...";
+  st.style.color = "#0f4c81";
+  st.textContent = "⏳ ፎቶው እየተዘጋጀ ነው...";
+
+  try {
+    const imageString = await prepareImage(fileInput.files[0]);
+    st.textContent = "⏳ ለሁሉም ሰው እንዲታይ ዳታቤዝ ውስጥ እየገባ ነው...";
+
+    const res = await fetch(FB_DB, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        fields: {
+          id: { integerValue: String(Date.now()) },
+          n: { stringValue: document.getElementById('n').value.trim() },
+          p: { stringValue: document.getElementById('p').value.trim() },
+          ph: { stringValue: document.getElementById('ph').value.trim() },
+          tx: { stringValue: document.getElementById('tx').value.trim() },
+          im: { stringValue: imageString }
+        }
+      })
+    });
+
+    const data = await res.json();
+    if (!res.ok) {
+      throw new Error(data.error?.message || "Firebase ፈቃድ ተዘግቷል (Start in test mode መሆኑን ያረጋግጡ)");
+    }
+
+    st.style.color = "green";
+    st.textContent = "✅ በተሳካ ሁኔታ ለሁሉም ሰው ተለጥፏል!";
