@@ -1,0 +1,188 @@
+
+<!DOCTYPE html>
+<html lang="am">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nuri Online Market</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f5f5f5;font-family:Arial;color:#222}
+header,footer{background:#101010;color:white;text-align:center;padding:20px}
+h1,h2{color:#f5b900}
+nav{text-align:center;background:#222;padding:12px}
+nav a{color:white;margin:8px;text-decoration:none}
+main{max-width:900px;margin:auto;padding:12px}
+section{background:white;padding:15px;margin:15px 0;border-radius:12px}
+input,select,textarea,button{width:100%;padding:12px;margin:7px 0;border:1px solid #ccc;border-radius:7px}
+button,.btn{background:#f5b900;color:#111;border:0;font-weight:bold;cursor:pointer}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+.card{border:1px solid #ddd;border-radius:9px;overflow:hidden;padding:10px}
+.card img{width:100%;height:160px;object-fit:cover}
+.price{color:#9b7000;font-weight:bold;font-size:20px}
+.hidden{display:none}
+.small{font-size:13px;color:#666}
+</style>
+</head>
+<body>
+<header>
+<h1>🛒 Nuri Online Market</h1>
+<p>ሁሉም ነገር በአንድ ቦታ!</p>
+<p>📞 0919445157</p>
+</header>
+<nav>
+<a href="#home">መነሻ</a>
+<a href="#products">ምርቶች</a>
+<a href="#sell">ምርት አስገባ</a>
+<a href="#admin">አድሚን</a>
+</nav>
+<main>
+<section id="home">
+<h2>እንኳን ደህና መጡ!</h2>
+<p>ምርቶችን በቀላሉ ይግዙና ይሽጡ።</p>
+</section>
+<section id="products">
+<h2>🛍️ ምርቶች</h2>
+<input id="search" placeholder="ምርት ፈልግ..." oninput="showProducts()">
+<div id="list" class="grid">እየተጫነ ነው...</div>
+</section>
+<section id="sell">
+<h2>📦 ምርት አስገባ</h2>
+<p>የማስገቢያ ክፍያ፦ 50 ብር</p>
+<p>Telebirr፦ 0919445157</p>
+<form id="form">
+<input id="seller" placeholder="የሻጭ ስም" required>
+<input id="phone" placeholder="ስልክ ቁጥር" required>
+<input id="name" placeholder="የምርት ስም" required>
+<input id="price" type="number" min="1" placeholder="ዋጋ በብር" required>
+<select id="category" required>
+<option value="">ምድብ ይምረጡ</option>
+<option>ልብስ</option><option>ጫማ</option>
+<option>ስልክና ኤሌክትሮኒክስ</option>
+<option>የቤት እቃ</option><option>የውበት እቃ</option>
+<option>ምግብ</option><option>ሌሎች</option>
+</select>
+<input id="receipt" placeholder="የTelebirr ደረሰኝ ቁጥር" required>
+<textarea id="desc" placeholder="የምርት መግለጫ"></textarea>
+<input id="photo" type="file" accept="image/*" required>
+<button id="send">ምርት አስገባ</button>
+<p id="msg"></p>
+</form>
+</section>
+<section id="admin">
+<h2>🔐 አድሚን</h2>
+<div id="login">
+<input id="pass" type="password" placeholder="የአድሚን ኮድ">
+<button onclick="adminLogin()">ግባ</button>
+<p id="error"></p>
+</div>
+<div id="panel" class="hidden">
+<h3>የተላኩ ምርቶች</h3>
+<div id="pending"></div>
+<button onclick="logout()">ውጣ</button>
+</div>
+</section>
+</main>
+<footer>
+<h3>🛒 Nuri Online Market</h3>
+<p>ስልክ፦ 0919445157</p>
+<a href="https://t.me/nurimusama586" style="color:#f5b900">@nurimusama586</a>
+<p>© 2026 Nuri Online Market</p>
+</footer>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script>
+const config={
+apiKey:"AIzaSyBmxg1BEv9ZqI9QFDEvg8yjcoz9AWdjNwY",
+authDomain:"nurioline.firebaseapp.com",
+projectId:"nurioline",
+storageBucket:"nurioline.firebasestorage.app",
+messagingSenderId:"41384440164",
+appId:"1:41384440164:web:0a2f06bc8aa9714c138a71"
+};
+firebase.initializeApp(config);
+const db=firebase.firestore(),password="121312";
+let products=[],admin=false;
+const $=id=>document.getElementById(id);
+const safe=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function photo(file){
+return new Promise((resolve,reject)=>{
+let r=new FileReader();
+r.onload=()=>{let i=new Image();i.onload=()=>{
+let c=document.createElement("canvas"),w=i.width,h=i.height;
+if(w>h){h*=400/w;w=400}else{w*=400/h;h=400}
+c.width=w;c.height=h;c.getContext("2d").drawImage(i,0,0,w,h);
+resolve(c.toDataURL("image/jpeg",.45))
+};i.onerror=reject;i.src=r.result};
+r.onerror=reject;r.readAsDataURL(file)
+})}
+async function load(){
+try{
+let s=await db.collection("products").where("status","==","approved").get();
+products=s.docs.map(d=>({id:d.id,...d.data()}));showProducts()
+}catch(e){$("list").textContent="Firebase Rules ያስፈልጋሉ።"}
+}
+function showProducts(){
+let q=$("search").value.toLowerCase();
+let a=products.filter(p=>(p.name||"").toLowerCase().includes(q));
+$("list").innerHTML=a.length?a.map(p=>`
+<div class="card"><img src="${p.image}" alt="ምርት">
+<h3>${safe(p.name)}</h3><p class="price">${safe(p.price)} ብር</p>
+<p>${safe(p.category)}</p><p>${safe(p.description)}</p>
+<a href="tel:${encodeURIComponent(p.phone||"")}" class="btn">ሻጩን ያግኙ</a></div>`).join(""):"ምንም የተጸደቀ ምርት የለም።"
+}
+$("form").onsubmit=async e=>{
+e.preventDefault();$("send").disabled=true;
+$("msg").textContent="እየተላከ ነው...";
+try{
+let f=$("photo").files[0];
+if(!f||f.size>8*1024*1024)throw Error("ፎቶ እስከ 8MB ይምረጡ።");
+await db.collection("products").add({
+seller:$("seller").value,phone:$("phone").value,
+name:$("name").value,price:Number($("price").value),
+category:$("category").value,receipt:$("receipt").value,
+description:$("desc").value,image:await photo(f),
+status:"pending",createdAt:firebase.firestore.FieldValue.serverTimestamp()
+});
+$("msg").textContent="ምርቱ ተልኳል። አድሚን እስኪያጸድቅ ይጠብቁ።";
+e.target.reset()
+}catch(err){$("msg").textContent="ስህተት፦ "+err.message}
+$("send").disabled=false
+};
+function adminLogin(){
+if($("pass").value===password){
+admin=true;$("login").classList.add("hidden");
+$("panel").classList.remove("hidden");loadAdmin()
+}else $("error").textContent="የአድሚን ኮድ ተሳስቷል።"
+}
+function logout(){admin=false;$("panel").classList.add("hidden");$("login").classList.remove("hidden");$("pass").value=""}
+async function loadAdmin(){
+if(!admin)return;
+try{
+let s=await db.collection("products").get();
+$("pending").innerHTML=s.docs.map(d=>{
+let p=d.data();return `<div class="card">
+<h3>${safe(p.name)}</h3><p>${safe(p.price)} ብር</p>
+<p>ሻጭ፦ ${safe(p.seller)}</p><p>ስልክ፦ ${safe(p.phone)}</p>
+<p>ደረሰኝ፦ ${safe(p.receipt)}</p>
+<p>ሁኔታ፦ ${safe(p.status)}</p>
+<button onclick="approve('${d.id}')">አጽድቅ</button>
+<button onclick="removeProduct('${d.id}')">ሰርዝ</button>
+</div>`
+}).join("")||"ምርት የለም።"
+}catch(e){$("pending").textContent="Firebase Rules ያረጋግጡ።"}
+}
+async function approve(id){
+if(!admin||!confirm("ምርቱን ማጽደቅ ይፈልጋሉ?"))return;
+try{await db.collection("products").doc(id).update({status:"approved"});await loadAdmin();load()}
+catch(e){alert("ማጽደቅ አልተቻለም።")}
+}
+async function removeProduct(id){
+if(!admin||!confirm("ምርቱን መሰረዝ ይፈልጋሉ?"))return;
+try{await db.collection("products").doc(id).delete();await loadAdmin();load()}
+catch(e){alert("መሰረዝ አልተቻለም።")}
+}
+load();
+</script>
+</body>
+</html>
