@@ -1,0 +1,28 @@
+
+{
+  "id": "./",
+  "name": "Nuri Online Market",
+  "short_name": "Nuri Market",
+  "description": "Nuri Online Market - ሁሉም ነገር በአንድ ቦታ!",
+  "lang": "am",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#080808",
+  "theme_color": "#080808",
+  "icons": [
+    {
+      "src": "./icon-192-1.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-512-1.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
