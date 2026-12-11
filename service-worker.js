@@ -1,6 +1,6 @@
 
 const CACHE = "nuri-market-v1";
-const offlineFallbackPage = "./offline.html";
+const  = "./offline.html";
 
 self.addEventListener("install", event => {
   event.waitUntil(
